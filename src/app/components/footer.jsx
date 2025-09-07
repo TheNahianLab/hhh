@@ -24,7 +24,7 @@ export default function Footer() {
                 <div className="w-4 h-4 bg-white rounded-sm transform -rotate-12"></div>
               </div>
               <span className="text-2xl font-bold text-gray-900">
-                agency<span className="text-blue-500">.ai</span>
+                editivpro
               </span>
             </div>
 
@@ -76,7 +76,7 @@ export default function Footer() {
 
         {/* Bottom - Copyright & Social */}
         <div className="mt-12 pt-8 border-t border-gray-200 flex flex-col sm:flex-row justify-between items-center gap-6">
-          <p className="text-gray-500 text-sm">© 2025 GreatStack. All rights reserved.</p>
+          <p className="text-gray-500 text-sm">© 2025 editivpro. All rights reserved.</p>
 
           <div className="flex items-center space-x-4">
             <a

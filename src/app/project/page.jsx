@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect, useRef } from "react";
 import Header from "@/app/components/header";
 import Footer from "@/app/components/footer";
 import ProjectCard from "@/app/components/project-card";
@@ -40,6 +40,8 @@ const projects = [
 export default function ProjectsPage() {
   const [selectedProject, setSelectedProject] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
+  const cardRefs = useRef([]);
+  const [visibleCards, setVisibleCards] = useState([]);
 
   const handleProjectClick = (project) => {
     setSelectedProject(project);
@@ -50,6 +52,35 @@ export default function ProjectsPage() {
     setIsModalOpen(false);
     setSelectedProject(null);
   };
+
+  useEffect(() => {
+    cardRefs.current = cardRefs.current.slice(0, projects.length);
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            const index = Number(entry.target.dataset.index);
+            setVisibleCards((prev) => {
+              if (!prev.includes(index)) return [...prev, index];
+              return prev;
+            });
+          }
+        });
+      },
+      { threshold: 0.2 }
+    );
+
+    cardRefs.current.forEach((ref) => {
+      if (ref) observer.observe(ref);
+    });
+
+    return () => {
+      cardRefs.current.forEach((ref) => {
+        if (ref) observer.unobserve(ref);
+      });
+    };
+  }, []);
 
   return (
     <main className="flex min-h-screen flex-col bg-gray-50">
@@ -66,9 +97,21 @@ export default function ProjectsPage() {
 
         {/* Projects Grid */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
-          {projects.map((project) => (
-            <ProjectCard key={project.id} project={project} onClick={() => handleProjectClick(project)} />
-          ))}
+          {projects.map((project, index) => {
+            const isVisible = visibleCards.includes(index);
+            return (
+              <div
+                key={project.id}
+                ref={(el) => (cardRefs.current[index] = el)}
+                data-index={index}
+                className={`transition-all duration-700 ${
+                  isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-10"
+                }`}
+              >
+                <ProjectCard project={project} onClick={() => handleProjectClick(project)} />
+              </div>
+            );
+          })}
         </div>
       </div>
 

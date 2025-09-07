@@ -5,12 +5,17 @@ import { useState, useEffect } from "react"
 export default function Hero() {
   const [isVideoLoaded, setIsVideoLoaded] = useState(false)
   const [videoSrc, setVideoSrc] = useState("")
+  const [animateContent, setAnimateContent] = useState(false)
 
   useEffect(() => {
     // Always reload video with cache-busting query
     setVideoSrc(
       `https://cdn.pixabay.com/video/2023/11/21/190002-887067381_tiny.mp4?cb=${Date.now()}`
     )
+
+    // Trigger entrance animation after a small delay
+    const timer = setTimeout(() => setAnimateContent(true), 300)
+    return () => clearTimeout(timer)
   }, [])
 
   return (
@@ -41,9 +46,15 @@ export default function Hero() {
       <div className="absolute inset-0 bg-black/50 z-10" />
 
       {/* Content */}
-      <div className="relative z-20 text-center px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto">
+      <div
+        className={`relative z-20 text-center px-4 sm:px-6 lg:px-8 max-w-5xl mx-auto transition-all duration-1000 ${
+          animateContent
+            ? "opacity-100 translate-y-0"
+            : "opacity-0 translate-y-10"
+        }`}
+      >
         {/* Trust Badge */}
-        <div className="inline-flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 mb-8 shadow-lg border border-white/20">
+        <div className="inline-flex items-center gap-3 bg-white/10 backdrop-blur-sm rounded-full px-4 py-2 mb-8 shadow-lg border border-white/20 transition-all duration-700 delay-200">
           <div className="flex -space-x-2">
             <div className="w-6 h-6 rounded-full bg-gradient-to-br from-blue-400 to-blue-600 border-2 border-white flex items-center justify-center text-xs font-semibold text-white">
               J
@@ -64,16 +75,13 @@ export default function Hero() {
         </div>
 
         {/* Heading */}
-        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight">
+        <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-6 leading-tight transition-all duration-700 delay-300">
           Turning imagination into{" "}
-          <span className="bg-gradient-to-r from-cyan-300 via-purple-300 to-pink-300 bg-clip-text text-transparent">
-            digital
-          </span>{" "}
-          impact.
+          <span className="text-cyan-300 font-extrabold">digital</span> impact.
         </h1>
 
         {/* Subtitle */}
-        <p className="text-lg sm:text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto leading-relaxed">
+        <p className="text-lg sm:text-xl md:text-2xl text-gray-200 max-w-3xl mx-auto leading-relaxed transition-all duration-700 delay-400">
           Creating meaningful connections and turning big ideas into interactive
           digital experiences.
         </p>

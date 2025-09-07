@@ -3,19 +3,18 @@
 
 import { useState } from "react";
 import Link from "next/link"; 
-import { Button } from "@/components/ui/button";
 import { Clock, Menu, X } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button"; 
 
-export default function Header() {
+export default function Header({ logoText = "editivpro" }) {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 
-const navLinks = [
-  { name: "Home", href: "/" },     
-  { name: "Projects", href: "/project" }, 
-  { name: "Contact Us", href: "/contact" },
-];
-
+  const navLinks = [
+    { name: "Home", href: "/" },     
+    { name: "Projects", href: "/project" }, 
+    { name: "Contact Us", href: "/contact" },
+  ];
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
@@ -32,7 +31,7 @@ const navLinks = [
                 <div className="h-4 w-4 bg-white rounded-sm transform rotate-45"></div>
               </div>
               <span className="text-xl font-bold text-black">
-                agency<span className="text-blue-500 font-bold">.ai</span>
+                {logoText}
               </span>
             </Link>
           </div>
@@ -61,7 +60,7 @@ const navLinks = [
             </Button>
 
             <Button className="bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white rounded-full px-6 py-2 font-medium transition-all duration-200 hover:scale-105 shadow-lg hover:shadow-xl">
-              Connect →
+              Connect &rarr;
             </Button>
           </div>
 
@@ -117,7 +116,7 @@ const navLinks = [
               </Button>
 
               <Button className="bg-gradient-to-r from-purple-600 to-purple-700 hover:from-purple-700 hover:to-purple-800 text-white rounded-full px-6 py-2 font-medium transition-all duration-200 shadow-lg">
-                Connect →
+                Connect &rarr;
               </Button>
             </div>
           </div>
