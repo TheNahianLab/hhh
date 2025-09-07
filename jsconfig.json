@@ -1,5 +1,8 @@
 {
-  "rules": {
-    "react/no-unescaped-entities": "off"
+  "compilerOptions": {
+    "baseUrl": "src",
+    "paths": {
+      "@/*": ["*"]
+    }
   }
 }
