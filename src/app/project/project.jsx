@@ -3,8 +3,8 @@
 import { useState, useEffect, useRef } from "react";
 import Header from "@/app/components/header";
 import Footer from "@/app/components/footer";
-import ProjectCard from "@/app/components/project-card";
-import ProjectModal from "@/app/components/project-modal";
+import ProjectCard from "@/components/project-card";
+import ProjectModal from "@/components/project-modal";
 
 // Sample project data
 const projects = [
